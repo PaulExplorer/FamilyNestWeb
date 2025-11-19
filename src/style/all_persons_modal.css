@@ -1,0 +1,81 @@
+#all-persons-modal {
+  z-index: 10;
+}
+#all-persons-modal .modal-content {
+  width: 90vw;
+  max-width: 1200px;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+#all-persons-modal .modal-header {
+  margin-bottom: 0;
+}
+#all-persons-grid-wrapper {
+  margin-top: 0 !important;
+  width: calc(100% - 10px);
+}
+/* Change the grid.js style to a dark theme */
+.gridjs {
+  width: calc(100% - 4px) !important;
+}
+.gridjs-search {
+  padding: 5px;
+  width: calc(100% - 10px);
+}
+.gridjs-search input {
+  width: 100%;
+  padding: 10px;
+  background-color: #333;
+  border: 1px solid #555;
+  color: #eee;
+  font-size: 16px;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+#all-persons-grid-wrapper {
+  flex-grow: 1;
+  overflow: auto;
+  margin-top: 20px;
+}
+
+.gridjs-thead .gridjs-th {
+  background-color: #3a3a3a;
+  border-color: #444;
+  color: #ccc;
+}
+.gridjs-thead .gridjs-th:hover {
+  background-color: #4a4a4a;
+}
+.gridjs-thead .gridjs-th:focus {
+  background-color: #4a4a4a;
+}
+
+td.gridjs-td {
+  border-color: #444;
+  background-color: #353535;
+  color: var(--text-color);
+}
+
+.gridjs-tr:hover .gridjs-td {
+  background-color: #4a4a4a;
+  cursor: pointer;
+}
+
+.gridjs-footer {
+  background-color: #3a3a3a;
+  border-color: #444;
+}
+.gridjs-pagination {
+  color: var(--text-color);
+}
+.gridjs-pagination .gridjs-pages button {
+  background-color: #3a3a3a !important;
+  border-color: #444 !important;
+  color: var(--text-color) !important;
+}
+.gridjs-pagination .gridjs-pages button:disabled {
+  background-color: var(--ui-background) !important;
+  color: #666 !important;
+}

@@ -1,0 +1,24 @@
+[package]
+name = "family-tree-web"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+viz-js = "3.1.0"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = {version = "0.3", features = ["Document", "Storage", "Window", "HtmlElement", "console", "Navigator"]}
+once_cell="1.21"
+
+serde = { version = "1.0", features = ["derive"] }
+js-sys = "0.3"
+console_error_panic_hook = "0.1.7"
+svg = "0.18.0"
+serde_json = "1.0"
+serde-wasm-bindgen = "0.6.5"
+escaper = "0.1.1"
+
+deunicode = "1.6.2"

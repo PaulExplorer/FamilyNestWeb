@@ -1,0 +1,203 @@
+{
+  "TITLE": "FamilyNest - WEB",
+  "PERSON": {
+    "FIRSTNAME": "First Name",
+    "LASTNAME": "Last Name",
+    "NICKNAME": "Nickname",
+    "FULLNAME": "Full Name",
+    "LIFESPAN": "Lifespan",
+    "SEX": {
+      "SEX": "Sex",
+      "MALE": "Male",
+      "FEMALE": "Female",
+      "UNKNOWN": "Unknown",
+      "OTHER": "Other"
+    },
+    "NOTES": "Notes",
+    "COUNTRY": "Country",
+    "JOBS": "Occupation(s)",
+    "SOURCES": "Sources",
+    "ADDSOURCES": "Add a source",
+    "DOCUMENTS": "Documents",
+    "ADDDOCUMENT": "Add a document",
+    "RELATIONSHIP": {
+      "SPOUSE": "Spouse",
+      "FATHER": "Father",
+      "MOTHER": "Mother",
+      "SON": "Son",
+      "DAUGHTER": "Daughter",
+      "PARENTS": "Parents",
+      "SPOUSES": "Spouses",
+      "CHANGE_PARENT": "Change a parent",
+      "NOTHING": "None",
+      "REVOKE_SPOUSE": "Revoke a spouse"
+    },
+    "EVENT": {
+      "EVENT": "Event",
+      "ADDEVENT": "Add event",
+      "BIRTH": "Birth",
+      "DEATH": "Death",
+      "MARRIAGE": "Marriage",
+      "DIVORCE": "Divorce",
+      "FUNERAL": "Funeral",
+      "BAPTISM": "Baptism",
+      "CIVIL_BAPTISM": "Civil Baptism",
+      "COMMUNION": "Communion",
+      "CONFIRMATION": "Confirmation",
+      "ADOPTION": "Adoption",
+      "JOB": "Occupation",
+      "EDUCATION": "Education",
+      "GRADUATION": "Graduation",
+      "RESIDENCE": "Residence",
+      "RETIREMENT": "Retirement",
+      "CENSUS": "Census",
+      "NATURALIZATION": "Naturalization",
+      "PACS": "PACS (Civil Union)",
+      "WILL": "Will",
+      "BURIAL": "Burial",
+      "SEPARATION": "Separation",
+      "MILITARY_SERVICE": "Military Service",
+      "DECORATION": "Decoration",
+      "EMIGRATION": "Emigration",
+      "IMMIGRATION": "Immigration",
+      "RELATIONSHIP": "Relationship",
+      "OTHER": "Other"
+    }
+  },
+  "FORM": {
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "OK": "OK",
+    "RESET": "Reset",
+    "ADD": "Add",
+    "DELETE": "Delete",
+    "APPLY": "Apply",
+    "CHANGE": "Change",
+    "NO_RESULT_FOUND": "No result found.",
+    "SETTINGS_MODAL": {
+      "SETTINGS": "Settings",
+      "NODES_DISPLAY": "Nodes Display",
+      "WIDTH": "Width",
+      "HEIGHT": "Height",
+      "HORIZONTAL_DISTANCE": "Horizontal Distance",
+      "VERTICAL_DISTANCE": "Vertical Distance",
+      "COLOR": {
+        "COLOR": "Colors",
+        "BACKGROUND": "Background",
+        "FEMALE": "Female",
+        "MALE": "Male",
+        "NEUTRAL": "Neutral",
+        "LINES": "Lines",
+        "LINES_FILL": "Lines Fill",
+        "TEXT": "Text"
+      },
+      "LANGUAGE": "Language"
+    },
+    "LINK_MODAL": {
+      "LINKEXISTING": "Link existing person"
+    },
+    "DELETE_MODAL": {
+      "DELETE_PERSON": "Delete person",
+      "CONFIRM_DELETE": "Are you sure you want to delete {fullname}?",
+      "CANT_DELETE": "You cannot delete {fullname} because this person is still connected to other family members (parents, spouses, or children)."
+    },
+    "IMAGE_MODAL": {
+      "CHANGE_IMAGE": "Change image",
+      "IMAGE_URL": "Image URL",
+      "OR": "or",
+      "UPLOAD_FILE": "Upload a file"
+    },
+    "DOCUMENT_MODAL": {
+      "ADD_DOCUMENT": "Add document",
+      "NAME": "Document Name",
+      "URL": "Document URL"
+    },
+    "MAP": {
+      "EVENT_MAP": "Events Map"
+    },
+    "ALL_PERSONS_MODAL": {
+      "TITLE": "People Table"
+    },
+    "STATS_MODAL": {
+      "TITLE": "Statistics"
+    },
+    "ERROR_MODAL": {
+      "TITLE": "Synchronization Error",
+      "REFRESH": "Refresh"
+    }
+  },
+  "PLACEHOLDER": {
+    "ADDNOTE": "Add a note...",
+    "SEARCHPERSON": "Search a person...",
+    "PLACE": "Place...",
+    "NOTE": "Note...",
+    "SOURCE": "Enter a source..."
+  },
+  "ALT": {
+    "CLOSE": "Close",
+    "UPLOAD": "Upload",
+    "RESET": "Reset",
+    "OPEN_IN_FULL": "Open in full screen",
+    "DELETE": "Delete",
+    "ZOOM_IN": "Zoom in",
+    "ZOOM_OUT": "Zoom out",
+    "MAP": "Map",
+    "SETTINGS": "Settings",
+    "PERSON_IMAGE": "Person image",
+    "TABLE_PERSONS": "People table",
+    "STATS": "Statistics"
+  },
+  "DATE": {
+    "DAY": "Day",
+    "MONTH": "Month",
+    "YEAR": "Year",
+    "PRECISION": {
+      "EXACT": "Exact",
+      "ABOUT": "About",
+      "BEFORE": "Before",
+      "AFTER": "After"
+    },
+    "MONTHS": {
+      "JANUARY": "January",
+      "FEBRUARY": "February",
+      "MARCH": "March",
+      "APRIL": "April",
+      "MAY": "May",
+      "JUNE": "June",
+      "JULY": "July",
+      "AUGUST": "August",
+      "SEPTEMBER": "September",
+      "OCTOBER": "October",
+      "NOVEMBER": "November",
+      "DECEMBER": "December"
+    }
+  },
+  "STATS": {
+    "TOTAL_PERSONS": "Total People",
+    "GENDER_DISTRIBUTION": "Gender Distribution",
+    "HAS_PHOTO": "People with photo",
+    "HAS_SOURCES": "People with sources",
+    "WITH_PHOTO": "With photo",
+    "WITHOUT_PHOTO": "Without photo",
+    "WITH_SOURCES": "With sources",
+    "WITHOUT_SOURCES": "Without sources",
+    "CHILD_PER_FAMILY": "Children per family",
+    "CHILDREN": "{count} child(ren)",
+    "TOP_10_LASTNAME": "Top 10 Last Names",
+    "LASTNAMES": "Last names",
+    "TOP_10_FIRSTNAME": "Top 10 First Names",
+    "FIRSTNAMES": "First names",
+    "EVENT_TYPES": "Event Types",
+    "EVENTS": "Events",
+    "AGES_WHEN_DIED": "Ages at Death",
+    "ORIGIN_COUNTRY": "Country of Origin",
+    "LIFE_EXPECTANCY_BY_CENTURY": "Life Expectancy by Century",
+    "CENTURY": "{century}th century",
+    "AGE": "Age",
+    "PERSONS_PER_GENERATION": "People per Generation",
+    "BIRTH_MONTHS": "Birth Months"
+  },
+  "ARIA": {
+    "EVENT_CHOICE": "Event type choice"
+  }
+}

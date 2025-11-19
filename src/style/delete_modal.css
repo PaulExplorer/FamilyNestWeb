@@ -1,0 +1,60 @@
+#delete-confirm-modal {
+  z-index: 30;
+}
+
+#delete-confirm-modal .modal-content {
+  max-width: 400px;
+  text-align: center;
+}
+
+#delete-confirm-modal h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+#delete-confirm-modal p {
+  margin-bottom: 25px;
+}
+
+#delete-confirm-modal .not-removable-message {
+  display: none; /* Hidden by default */
+  margin-bottom: 25px;
+}
+
+#delete-confirm-modal .modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+#delete-confirm-modal .modal-buttons button {
+  flex-grow: 1;
+}
+
+#delete-confirm-modal .danger {
+  background-color: #dc3545;
+}
+#delete-confirm-modal .danger:hover {
+  background-color: #c82333;
+}
+
+/* Styles when the person cannot be deleted */
+#delete-confirm-modal.not-removable h3 {
+  color: #ffc107; /* Yellow for warning */
+}
+
+#delete-confirm-modal.not-removable .delete-question {
+  display: none; /* Hide the confirmation question */
+}
+
+#delete-confirm-modal.not-removable .not-removable-message {
+  display: block; /* Show the error message */
+}
+
+#delete-confirm-modal.not-removable #confirm-delete-button {
+  display: none; /* Hide only the "Delete" button */
+}
+
+/* The "Cancel" button becomes the "OK" button and takes full width */
+#delete-confirm-modal.not-removable #cancel-delete-button {
+  flex-grow: 1;
+}

@@ -1,0 +1,83 @@
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #444;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+#settings-modal-overlay .modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#settings-modal-overlay .settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#settings-modal-overlay .settings-group h3 {
+  margin: 0 0 5px 0;
+  color: #aaa;
+  border-bottom: 1px solid #444;
+  padding-bottom: 5px;
+}
+
+#settings-modal-overlay .form-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#settings-modal-overlay .form-field label {
+  margin-right: 15px;
+}
+
+#settings-modal-overlay .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid #444;
+}
+
+#settings-modal-overlay .modal-footer .control-button {
+  width: auto;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-size: 1em;
+  height: auto;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#settings-modal-overlay .modal-footer .control-button.primary {
+  background-color: #4a90e2;
+}
+
+#settings-modal-overlay .modal-footer .control-button.primary:hover {
+  background-color: #5aa1f2;
+}
+
+#settings-modal-overlay .modal-footer .control-button.danger {
+  background-color: #d0021b;
+}
+
+#settings-modal-overlay .modal-footer .control-button.danger:hover {
+  background-color: #e0324a;
+}
+
+#settings-form {
+  overflow-y: auto;
+}

@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link data-trunk rel="rust" data-wasm-opt="z" />
+    <meta
+      name="description"
+      content="A web application to visualize and manage your family tree."
+    />
+    <script defer data-trunk src="/src/scripts/server.js"></script>
+    <script defer data-trunk src="/src/scripts/utils.js"></script>
+    <script defer data-trunk src="/src/scripts/settings.js"></script>
+    <script defer data-trunk src="/src/scripts/map.js"></script>
+    <script defer data-trunk src="/src/scripts/translation.js"></script>
+    <script defer data-trunk src="/src/scripts/stats.js"></script>
+    <script defer data-trunk src="/src/scripts/ui.js"></script>
+    <script defer data-trunk src="/src/scripts/events.js"></script>
+    <script defer data-trunk src="/src/scripts/data.js"></script>
+    <script defer data-trunk src="/src/scripts/delete.js"></script>
+    <script defer data-trunk src="/src/scripts/render_utils.js"></script>
+
+    <link data-trunk rel="copy-dir" href="assets/" data-target-path="static" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+      onload="this.media='all'"
+    />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link data-trunk rel="css" href="/src/style/familytree.css" />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/side_panel.css"
+    />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/details_modal.css"
+    />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/delete_modal.css"
+    />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/settings_modal.css"
+    />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/select_person_modals.css"
+    />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/map_modal.css"
+    />
+    <link
+      data-trunk
+      rel="css"
+      media="print"
+      onload="this.media='all'"
+      href="/src/style/stats_modal.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      onload="this.media='all'"
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      defer
+      crossorigin=""
+    ></script>
+
+    <link
+      href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css"
+      rel="stylesheet"
+    />
+    <link
+      data-trunk
+      rel="css"
+      href="/src/style/all_persons_modal.css"
+      onload="this.media='all'"
+    />
+    <script defer src="https://unpkg.com/gridjs/dist/gridjs.umd.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <title data-t="TITLE">FamilyNest</title>
+
+    <script defer>
+      let additionalHeaders = {};
+
+      let trunkStarted = false;
+      let domLoaded = false;
+
+      function runWhenReady() {
+        if (trunkStarted && domLoaded) {
+          let currentTree = "main";
+          const urlParams = new URLSearchParams(window.location.search);
+          const treeParam = urlParams.get("tree");
+          if (treeParam) {
+            console.log("Tree parameter from URL:", treeParam);
+            currentTree = treeParam;
+          }
+          initConnection("http://127.0.0.1:5000/" + currentTree);
+
+          // init modal
+          initMap();
+          initSettings();
+        }
+      }
+
+      addEventListener("TrunkApplicationStarted", () => {
+        trunkStarted = true;
+        runWhenReady();
+      });
+
+      addEventListener("DOMContentLoaded", () => {
+        domLoaded = true;
+        runWhenReady();
+      });
+    </script>
+  </head>
+  <body>
+    <div id="search-box">
+      <input
+        type="search"
+        name="search"
+        id="search-bar"
+        data-t-placeholder="PLACEHOLDER.SEARCHPERSON"
+        data-t-aria-label="PLACEHOLDER.SEARCHPERSON"
+        value=""
+      />
+      <div id="results"></div>
+    </div>
+    <div id="familytree-container">
+      <div class="loader"></div>
+    </div>
+    <aside id="side-panel">
+      <div id="side-panel-headers">
+        <h2 class="fullname"></h2>
+        <button id="close-button">
+          <img
+            src="/static/images/icons/arrow_right_alt_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
+            data-t-alt="ALT.CLOSE"
+          />
+        </button>
+      </div>
+      <div id="side-panel-scrolable">
+        <div id="side-panel-image">
+          <img src="/static/images/default.png" data-t-alt="ALT.PERSON_IMAGE" />
+          <div id="side-panel-image-buttons">
+            <button id="side-panel-upload-button" class="is-edit">
+              <img
+                src="/static/images/icons/upload_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
+                data-t-alt="ALT.UPLOAD"
+              />
+            </button>
+            <button id="side-panel-image-reset" class="is-edit">
+              <img
+                src="/static/images/icons/reset_image_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
+                data-t-alt="ALT.RESET"
+              />
+            </button>
+          </div>
+        </div>
+        <div id="side-panel-top-buttons">
+          <button id="open-details-modal-button">
+            <img
+              src="/static/images/icons/open_in_full_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+              data-t-alt="ALT.OPEN_IN_FULL"
+            />
+          </button>
+          <button id="delete-person-button" class="is-edit">
+            <img
+              src="/static/images/icons/delete_24dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
+              data-t-alt="ALT.DELETE"
+            />
+          </button>
+        </div>
+        <div id="side-panel-fields" class="is-edit">
+          <div class="field">
+            <label for="panel-first-name" data-t="PERSON.FIRSTNAME"></label>
+            <input
+              type="text"
+              class="first-name"
+              value=""
+              id="panel-first-name"
+            />
+          </div>
+          <div class="field">
+            <label for="panel-nickname" data-t="PERSON.NICKNAME"></label>
+            <input type="text" class="nickname" value="" id="panel-nickname" />
+          </div>
+          <div class="field">
+            <label for="panel-last-name" data-t="PERSON.LASTNAME"></label>
+            <input
+              type="text"
+              class="last-name"
+              value=""
+              id="panel-last-name"
+            />
+          </div>
+          <div class="field">
+            <label for="panel-sex" data-t="PERSON.SEX.SEX"></label>
+            <select class="sex" id="panel-sex">
+              <option value="M" data-t="PERSON.SEX.MALE"></option>
+              <option value="F" data-t="PERSON.SEX.FEMALE"></option>
+              <option value="U" data-t="PERSON.SEX.UNKNOWN"></option>
+              <option value="O" data-t="PERSON.SEX.OTHER"></option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="panel-country" data-t="PERSON.COUNTRY"></label>
+            <input type="text" class="country" value="" id="panel-country" />
+          </div>
+          <div class="field">
+            <label for="panel-jobs" data-t="PERSON.JOBS"></label>
+            <input type="text" class="jobs" value="" id="panel-jobs" />
+          </div>
+          <hr />
+        </div>
+        <div id="side-panel-events" class="is-edit">
+          <div class="events">
+            <div class="event"></div>
+          </div>
+          <div class="events-selector">
+            <select
+              name="event-choice"
+              class="event-choice"
+              data-t-aria-label="ARIA.EVENT_CHOICE"
+            ></select>
+            <button
+              class="event-add is-edit"
+              data-t="PERSON.EVENT.ADDEVENT"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <button class="save-button is-edit" data-t="FORM.SAVE"></button>
+    </aside>
+    <div id="zoom-controls">
+      <button id="zoom-in-button" class="control-button">
+        <img
+          src="/static/images/icons/zoom_in_24dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
+          data-t-alt="ALT.ZOOM_IN"
+        />
+      </button>
+      <button id="zoom-out-button" class="control-button">
+        <img
+          src="/static/images/icons/zoom_out_24dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
+          data-t-alt="ALT.ZOOM_OUT"
+        />
+      </button>
+    </div>
+
+    <div class="top-right-controls">
+      <button id="all-persons-btn" class="control-button">
+        <img
+          src="/static/images/icons/table_24dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
+          data-t-alt="ALT.TABLE_PERSONS"
+        />
+      </button>
+      <button id="stats-btn" class="control-button">
+        <img
+          src="/static/images/icons/bar_chart_24dp_FFF_FILL0_wght400_GRAD0_opsz24.svg"
+          data-t-alt="ALT.STATS"
+        />
+      </button>
+      <button id="map-btn" class="control-button">
+        <img
+          src="/static/images/icons/map_24dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
+          data-t-alt="ALT.MAP"
+        />
+      </button>
+      <button id="settings-btn" class="control-button">
+        <img
+          src="/static/images/icons/settings_24dp_FFF_FILL0_wght500_GRAD0_opsz24.svg"
+          data-t-alt="ALT.SETTINGS"
+        />
+      </button>
+    </div>
+
+    <div id="settings-modal-overlay" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 data-t="FORM.SETTINGS_MODAL.SETTINGS"></h2>
+          <button id="close-modal-btn" class="control-button">
+            <img
+              src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+              data-t-alt="ALT.CLOSE"
+            />
+          </button>
+        </div>
+        <form id="settings-form">
+          <div class="modal-body">
+            <div class="settings-group">
+              <h3 data-t="FORM.SETTINGS_MODAL.NODES_DISPLAY"></h3>
+              <div class="form-field">
+                <label
+                  for="node-width"
+                  data-t="FORM.SETTINGS_MODAL.WIDTH"
+                ></label>
+                <input type="number" id="node-width" step="0.1" min="1" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="node-height"
+                  data-t="FORM.SETTINGS_MODAL.HEIGHT"
+                ></label>
+                <input type="number" id="node-height" step="0.1" min="1" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="node-width-distance"
+                  data-t="FORM.SETTINGS_MODAL.HORIZONTAL_DISTANCE"
+                ></label>
+                <input
+                  type="number"
+                  id="node-width-distance"
+                  step="0.1"
+                  min="0"
+                />
+              </div>
+              <div class="form-field">
+                <label
+                  for="node-height-distance"
+                  data-t="FORM.SETTINGS_MODAL.VERTICAL_DISTANCE"
+                ></label>
+                <input
+                  type="number"
+                  id="node-height-distance"
+                  step="0.1"
+                  min="0"
+                />
+              </div>
+              <div class="form-field">
+                <label
+                  for="language-selector"
+                  data-t="FORM.SETTINGS_MODAL.LANGUAGE"
+                ></label>
+                <select id="language-selector">
+                  <option value="en">English</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                  <option value="es">Español</option>
+                  <option value="it">Italiano</option>
+                  <option value="pl">Polski</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="settings-group">
+              <h3 data-t="FORM.SETTINGS_MODAL.COLOR.COLOR"></h3>
+              <div class="form-field">
+                <label
+                  for="background-color"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.BACKGROUND"
+                ></label>
+                <input type="color" id="background-color" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="female-color"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.FEMALE"
+                ></label>
+                <input type="color" id="female-color" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="male-color"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.MALE"
+                ></label>
+                <input type="color" id="male-color" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="neutral-color"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.NEUTRAL"
+                ></label>
+                <input type="color" id="neutral-color" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="edge-color"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.LINES"
+                ></label>
+                <input type="color" id="edge-color" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="edge-color-fill"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.LINES_FILL"
+                ></label>
+                <input type="color" id="edge-color-fill" />
+              </div>
+              <div class="form-field">
+                <label
+                  for="text-color"
+                  data-t="FORM.SETTINGS_MODAL.COLOR.TEXT"
+                ></label>
+                <input type="color" id="text-color" />
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              id="reset-settings-btn"
+              type="button"
+              class="control-button danger"
+              data-t="FORM.RESET"
+            ></button>
+            <button
+              id="save-settings-btn"
+              type="submit"
+              class="control-button primary"
+              data-t="FORM.SAVE"
+            ></button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div id="details-modal" class="modal">
+      <div class="modal-content">
+        <button id="details-close-button">
+          <img
+            src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+            data-t-alt="ALT.CLOSE"
+          />
+        </button>
+
+        <div id="details-modal-headers">
+          <div id="details-modal-image">
+            <img
+              src="/static/images/default.png"
+              data-t-alt="ALT.PERSON_IMAGE"
+            />
+            <div id="details-modal-image-buttons">
+              <button id="details-modal-upload-button" class="is-edit">
+                <img
+                  src="/static/images/icons/upload_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
+                  data-t-alt="ALT.UPLOAD"
+                />
+              </button>
+              <button id="details-modal-image-reset" class="is-edit">
+                <img
+                  src="/static/images/icons/reset_image_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
+                  data-t-alt="ALT.RESET"
+                />
+              </button>
+            </div>
+          </div>
+          <h2 class="fullname"></h2>
+        </div>
+        <div id="details-modal-scrolable" class="is-edit">
+          <section id="details-modal-fields">
+            <div class="field">
+              <label for="details-first-name" data-t="PERSON.FIRSTNAME"></label>
+              <input
+                type="text"
+                class="first-name"
+                value=""
+                autocomplete="off"
+                id="details-first-name"
+              />
+            </div>
+            <div class="field">
+              <label for="details-nickname" data-t="PERSON.NICKNAME"></label>
+              <input
+                type="text"
+                class="nickname"
+                value=""
+                autocomplete="off"
+                id="details-nickname"
+              />
+            </div>
+            <div class="field">
+              <label for="details-last-name" data-t="PERSON.LASTNAME"></label>
+              <input
+                type="text"
+                class="last-name"
+                value=""
+                autocomplete="off"
+                id="details-last-name"
+              />
+            </div>
+            <div class="field">
+              <label for="details-sex" data-t="PERSON.SEX.SEX"></label>
+              <select class="sex" id="details-sex">
+                <option value="M" data-t="PERSON.SEX.MALE"></option>
+                <option value="F" data-t="PERSON.SEX.FEMALE"></option>
+                <option value="U" data-t="PERSON.SEX.UNKNOWN"></option>
+                <option value="O" data-t="PERSON.SEX.OTHER"></option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="details-country" data-t="PERSON.COUNTRY"></label>
+              <input
+                type="text"
+                class="country"
+                value=""
+                autocomplete="off"
+                id="details-country"
+              />
+            </div>
+            <div class="field">
+              <label for="details-jobs" data-t="PERSON.JOBS"></label>
+              <input
+                type="text"
+                class="jobs"
+                value=""
+                autocomplete="off"
+                id="details-jobs"
+              />
+            </div>
+          </section>
+          <div class="field field-large">
+            <label for="details-notes" data-t="PERSON.NOTES"></label>
+            <textarea
+              class="notes"
+              id="details-notes"
+              data-t-placeholder="PLACEHOLDER.ADDNOTE"
+            ></textarea>
+          </div>
+          <hr />
+          <section>
+            <h3 data-t="PERSON.EVENT.EVENT"></h3>
+            <div class="events"></div>
+            <div class="events-selector">
+              <select
+                data-t-aria-label="ARIA.EVENT_CHOICE"
+                name="event-choice"
+                class="event-choice"
+              ></select>
+              <button
+                class="event-add is-edit"
+                data-t="PERSON.EVENT.ADDEVENT"
+              ></button>
+            </div>
+          </section>
+          <hr />
+          <section>
+            <h3 data-t="PERSON.DOCUMENTS"></h3>
+            <div class="documents-list"></div>
+            <button
+              class="add-document-button is-edit"
+              data-t="PERSON.ADDDOCUMENT"
+            ></button>
+          </section>
+          <hr />
+          <section>
+            <h3 data-t="PERSON.SOURCES"></h3>
+            <div class="sources-list"></div>
+            <button
+              class="add-source-button is-edit"
+              data-t="PERSON.ADDSOURCES"
+            ></button>
+          </section>
+          <hr class="hide-on-person-add" />
+          <section id="details-parents">
+            <h3 data-t="PERSON.RELATIONSHIP.PARENTS"></h3>
+            <div class="parent" data-parent-index="0">
+              <p class="parent-fullname"></p>
+              <button
+                class="change-parent is-edit"
+                data-t="FORM.CHANGE"
+              ></button>
+              <button
+                class="delete-parent is-edit"
+                data-t="FORM.DELETE"
+              ></button>
+            </div>
+            <div class="parent" data-parent-index="1">
+              <p class="parent-fullname"></p>
+              <button
+                class="change-parent is-edit"
+                data-t="FORM.CHANGE"
+              ></button>
+              <button
+                class="delete-parent is-edit"
+                data-t="FORM.DELETE"
+              ></button>
+            </div>
+          </section>
+          <section id="details-spouses">
+            <h3 data-t="PERSON.RELATIONSHIP.SPOUSES"></h3>
+            <div id="spouses"></div>
+          </section>
+        </div>
+        <button
+          class="link-existing-button is-edit"
+          data-t="FORM.LINK_MODAL.LINKEXISTING"
+        ></button>
+        <button class="save-button is-edit" data-t="FORM.SAVE"></button>
+        <button class="add-button is-edit" data-t="FORM.ADD"></button>
+      </div>
+    </div>
+    <div id="delete-confirm-modal" class="modal is-edit">
+      <div class="modal-content">
+        <h3 data-t="FORM.DELETE_MODAL.DELETE_PERSON"></h3>
+        <p
+          class="delete-question"
+          data-t="FORM.DELETE_MODAL.CONFIRM_DELETE"
+        ></p>
+        <p
+          class="not-removable-message"
+          data-t="FORM.DELETE_MODAL.CANT_DELETE"
+        ></p>
+        <div class="modal-buttons">
+          <button
+            id="confirm-delete-button"
+            class="danger is-edit"
+            data-t="FORM.DELETE"
+          ></button>
+          <button id="cancel-delete-button" data-t="FORM.CANCEL"></button>
+        </div>
+      </div>
+    </div>
+    <div id="link-existing-modal" class="modal is-edit">
+      <div class="modal-content">
+        <button id="link-existing-close-button">
+          <img
+            src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+            data-t-alt="ALT.CLOSE"
+          />
+        </button>
+        <h3 data-t="FORM.LINK_MODAL.LINKEXISTING"></h3>
+        <div id="link-search-box">
+          <input
+            type="search"
+            id="link-search-bar"
+            data-t-placeholder="PLACEHOLDER.SEARCHPERSON"
+            data-t-aria-label="PLACEHOLDER.SEARCHPERSON"
+          />
+          <div id="link-results"></div>
+        </div>
+      </div>
+    </div>
+    <div id="upload-image-modal" class="modal is-edit">
+      <div class="modal-content">
+        <button id="upload-image-close-button">
+          <img
+            src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+            data-t-alt="ALT.CLOSE"
+          />
+        </button>
+        <h3 data-t="FORM.IMAGE_MODAL.CHANGE_IMAGE"></h3>
+        <div class="field">
+          <label for="image-url" data-t="FORM.IMAGE_MODAL.IMAGE_URL"></label>
+          <input
+            type="text"
+            id="image-url"
+            placeholder="https://example.com/image.png"
+          />
+        </div>
+        <div class="modal-buttons">
+          <button
+            id="apply-url-button"
+            class="is-edit"
+            data-t="FORM.APPLY"
+          ></button>
+          <p class="file-related" data-t="FORM.IMAGE_MODAL.OR"></p>
+          <button
+            class="file-related is-edit"
+            id="upload-file-button"
+            data-t="FORM.IMAGE_MODAL.UPLOAD_FILE"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="change-parent-modal" class="modal is-edit">
+      <div class="modal-content">
+        <button id="change-parent-close-button">
+          <img
+            src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+            data-t-alt="ALT.CLOSE"
+          />
+        </button>
+        <h3 data-t="PERSON.RELATIONSHIP.CHANGE_PARENT"></h3>
+        <div id="change-parent-search-box">
+          <input
+            type="search"
+            id="change-parent-search-bar"
+            data-t-placeholder="PLACEHOLDER.SEARCHPERSON"
+          />
+          <div id="change-parent-results"></div>
+        </div>
+      </div>
+    </div>
+    <div id="add-document-modal" class="modal is-edit">
+      <div class="modal-content">
+        <button id="add-document-close-button">
+          <img
+            src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+            data-t-alt="ALT.CLOSE"
+          />
+        </button>
+        <h3 data-t="FORM.DOCUMENT_MODAL.ADD_DOCUMENT"></h3>
+        <div class="field">
+          <label
+            for="document-name-input"
+            data-t="FORM.DOCUMENT_MODAL.NAME"
+          ></label>
+          <input type="text" id="document-name-input" />
+        </div>
+        <div class="field">
+          <label
+            for="document-url-input"
+            data-t="FORM.DOCUMENT_MODAL.URL"
+          ></label>
+          <input type="text" id="document-url-input" />
+        </div>
+        <div class="modal-buttons">
+          <button
+            id="apply-document-button"
+            class="is-edit"
+            data-t="FORM.ADD"
+          ></button>
+          <p class="file-related" data-t="FORM.IMAGE_MODAL.OR"></p>
+          <button
+            class="file-related is-edit"
+            id="upload-document-file-button"
+            data-t="FORM.IMAGE_MODAL.UPLOAD_FILE"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="map-modal-overlay" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 data-t="FORM.MAP.EVENT_MAP"></h2>
+          <button id="close-map-modal-btn" class="control-button">
+            <img
+              src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+              data-t-alt="ALT.CLOSE"
+            />
+          </button>
+        </div>
+        <div id="map-container"></div>
+      </div>
+    </div>
+
+    <div id="all-persons-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 data-t="FORM.ALL_PERSONS_MODAL.TITLE"></h2>
+          <button id="close-all-persons-modal-btn" class="control-button">
+            <img
+              src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+              data-t-alt="ALT.CLOSE"
+            />
+          </button>
+        </div>
+        <div id="all-persons-grid-wrapper"></div>
+      </div>
+    </div>
+
+    <div id="stats-modal-overlay" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 data-t="FORM.STATS_MODAL.TITLE"></h2>
+          <button id="close-stats-modal-btn" class="control-button">
+            <img
+              src="/static/images/icons/close_24dp_FFF_FILL1_wght400_GRAD0_opsz24.svg"
+              data-t-alt="ALT.CLOSE"
+            />
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="stats-chart-container">
+            <div class="chart-item">
+              <h3 data-t="STATS.TOTAL_PERSONS"></h3>
+              <p id="total-persons" class="total-persons-stat"></p>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.GENDER_DISTRIBUTION"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="gender-distribution-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.HAS_PHOTO"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="as-photo-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.CHILD_PER_FAMILY"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="child-per-family-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.TOP_10_LASTNAME"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="top-10-lastname-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.TOP_10_FIRSTNAME"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="top-10-firstname-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.EVENT_TYPES"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="event-types-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.AGES_WHEN_DIED"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="ages-when-died-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.ORIGIN_COUNTRY"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="origin-country-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.HAS_SOURCES"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="with-sources-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.LIFE_EXPECTANCY_BY_CENTURY"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="life-expectancy-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-item">
+              <h3 data-t="STATS.BIRTH_MONTHS"></h3>
+              <div class="chart-canvas-container">
+                <canvas id="birth-months-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="error-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 data-t="FORM.ERROR_MODAL.TITLE"></h3>
+        </div>
+        <div class="modal-body">
+          <p id="error-message-text"></p>
+        </div>
+        <div class="modal-footer">
+          <button
+            id="error-refresh-button"
+            class="control-button primary"
+            data-t="FORM.ERROR_MODAL.REFRESH"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

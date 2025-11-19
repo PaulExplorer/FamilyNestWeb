@@ -1,0 +1,378 @@
+:root {
+  --text-size: 15px;
+  --ui-background: #303030;
+  --input-color: #424242;
+  --label-color: rgba(255, 255, 255, 0.7);
+  --background-color: #282828;
+  --female-color: #e26d8a;
+  --male-color: #5dade2;
+  --neutral-color: #787878;
+  --edge-color: #e0e0e0;
+  --edge-color-fill: #e0e0e0;
+  --text-color: #ffffff;
+}
+/* family tree style */
+body {
+  margin: 0;
+  overflow: hidden;
+}
+body.no-file .file-related {
+  display: none;
+}
+#familytree-container {
+  background-color: var(--background-color);
+  width: 100vw;
+  height: 100vh;
+}
+#familytree-container svg {
+  width: 100vw;
+  height: 100vh;
+  cursor: grab;
+}
+#familytree-container svg:active {
+  cursor: grabbing;
+}
+.svg-pan-zoom_viewport {
+  transition: transform 0.1s ease-out;
+}
+.person {
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+}
+.person .fullname {
+  font-weight: bold;
+}
+.person .reduce-icon * {
+  cursor: pointer;
+}
+.person rect {
+  fill: var(--neutral-color);
+  stroke: var(--neutral-color);
+}
+.person.female rect {
+  fill: var(--female-color);
+  stroke: var(--female-color);
+}
+.person.male rect {
+  fill: var(--male-color);
+  stroke: var(--male-color);
+}
+circle.edge {
+  stroke: var(--edge-color);
+  stroke-width: 1px;
+  fill: var(--edge-color-fill);
+}
+path.edge {
+  fill: none;
+  stroke: var(--edge-color);
+  stroke-width: 1px;
+}
+polygon.edge {
+  fill: var(--edge-color);
+}
+text.text {
+  fill: var(--text-color);
+  user-select: none;
+  font-size: var(--text-size);
+}
+#reduce_icon *,
+#add_icon *,
+#cancel_icon * {
+  fill: var(--text-color);
+}
+
+/* search bar and results */
+#search-box {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+#search-bar {
+  width: 250px;
+  padding: 10px 15px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  background-color: color-mix(
+    in oklab,
+    var(--background-color) 40%,
+    rgba(0, 0, 0, 0.2) 20%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 25px;
+  color: var(--text-color);
+  outline: none;
+  transition: all 0.3s ease-in-out;
+  backdrop-filter: blur(5px);
+}
+
+#search-bar:focus {
+  width: 300px;
+  border-color: rgba(255, 255, 255, 0.5);
+  background-color: color-mix(
+    in oklab,
+    var(--background-color) 40%,
+    rgba(0, 0, 0, 0.2) 40%
+  );
+}
+
+#search-bar::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+#search-bar::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23999'><path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'/></svg>");
+  cursor: pointer;
+}
+
+#results {
+  margin-top: 8px;
+  background-color: color-mix(
+    in oklab,
+    var(--background-color) 40%,
+    rgba(0, 0, 0, 0.2) 40%
+  );
+  backdrop-filter: blur(5px);
+  border-radius: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+}
+
+.result-item {
+  padding: 12px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.result-name {
+  font-weight: 500;
+}
+
+.result-dates {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  padding-left: 10px;
+}
+
+/* button on screen like open map, zoom in/out ... */
+#zoom-controls {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: right 0.15s ease-in-out;
+}
+
+#side-panel.open ~ #zoom-controls {
+  right: 410px;
+}
+
+.top-right-controls {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  transition: right 0.15s ease-in-out;
+}
+
+#side-panel.open ~ .top-right-controls {
+  right: 410px;
+}
+
+.control-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: color-mix(
+    in oklab,
+    var(--background-color) 40%,
+    rgba(0, 0, 0, 0.2) 20%
+  );
+  backdrop-filter: blur(5px);
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  transition: background-color 0.2s ease-in-out;
+}
+.control-button > img {
+  width: 30px;
+  height: 30px;
+}
+.control-button:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--background-color) 50%,
+    rgba(255, 255, 255, 0.6) 30%
+  );
+}
+
+/* definition of modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+  font-family: "Poppins", sans-serif;
+  color: var(--text-color);
+}
+
+.modal.visible,
+.modal.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-content {
+  background-color: var(--ui-background);
+  border: 1px solid black;
+  border-radius: 8px;
+  width: 90vw;
+  max-width: 1200px;
+  height: auto;
+  max-height: 90vh;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+@media screen and (max-width: 560px) {
+  .top-right-controls {
+    flex-direction: column;
+  }
+  .modal-content {
+    width: 100dvw !important;
+    height: 100dvh !important;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    padding: 10px;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2,
+.modal-header h3 {
+  margin: 0;
+}
+
+.modal-body {
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.field input,
+.field select,
+.event input,
+.event select,
+.event textarea,
+button,
+.event-choice,
+.notes,
+.source-item > *,
+.settings-group input,
+.settings-group select {
+  background-color: var(--input-color);
+  border: 1px solid #555;
+  border-radius: 5px;
+  padding: 10px;
+  color: var(--text-color);
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.no-edit .save-button {
+  display: none;
+}
+
+/* loader */
+#familytree-container:has(.loader) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loader {
+  border: 16px solid #555;
+  border-top: 16px solid #888;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* error modal */
+#error-modal .modal-content {
+  width: 600px;
+}
+
+#error-refresh-button {
+  width: auto;
+  border-radius: 10px;
+  padding: 5px 10px;
+}

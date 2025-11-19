@@ -1,0 +1,329 @@
+#details-modal {
+  z-index: 20;
+}
+#details-modal h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+#details-modal-scrolable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px; /* space for scrollbar */
+}
+
+#details-modal-headers {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #555;
+}
+
+#details-modal .fullname {
+  text-align: center;
+  flex-grow: 1;
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 600;
+}
+
+#details-close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+#details-close-button img {
+  width: 32px;
+  height: 32px;
+}
+
+#details-modal-top {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+#details-modal-image {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+#details-modal-image > img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+#details-modal-image-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.no-edit #details-modal-image-buttons {
+  display: none;
+}
+
+#details-modal-image-buttons button {
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#details-modal-image-buttons button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+#details-modal-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  flex-grow: 1;
+}
+
+#details-modal-fields hr {
+  grid-column: 1 / -1;
+  width: 95%;
+  margin: 10px auto;
+  border-color: #555;
+}
+
+@media screen and (max-width: 610px) {
+  #details-modal-headers {
+    flex-direction: column;
+  }
+  #details-modal .fullname {
+    font-size: 2rem;
+  }
+  #details-modal-image > img {
+    width: 200px;
+    height: 200px;
+  }
+}
+#details-modal hr {
+  margin-top: 20px;
+}
+
+.field-large {
+  margin-top: 10px;
+}
+
+.documents-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.document-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background-color 0.2s ease-in-out;
+  min-height: 50px;
+}
+
+.document-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.document-item a {
+  color: #a0cff1;
+  text-decoration: none;
+  flex-grow: 1;
+  /* prevent overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.document-item a:hover {
+  text-decoration: underline;
+}
+
+.delete-document-button {
+  opacity: 0;
+  width: 28px;
+  height: 28px;
+  transition: opacity 0.2s ease-in-out;
+  padding: 0;
+  border: none;
+  background: none;
+}
+.delete-document-button img {
+  width: 28px;
+  height: 28px;
+}
+
+.document-item:hover .delete-document-button {
+  opacity: 1; /* Visible on hover */
+}
+.sources-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.source-item {
+  display: flex;
+  gap: 5px;
+}
+.source-item input {
+  flex-grow: 1;
+}
+
+.person-add .save-button,
+.person-add #details-modal-image,
+.person-add #details-parents,
+.person-add #details-spouses,
+.person-add .hide-on-person-add {
+  display: none;
+}
+.add-button {
+  display: none;
+}
+.person-add .add-button {
+  display: block;
+}
+
+.modal-content .link-existing-button {
+  display: none;
+  background-color: #555;
+  margin-top: 10px;
+}
+
+.modal-content .link-existing-button:hover {
+  background-color: #666;
+}
+
+#details-modal.person-add .link-existing-button {
+  display: block;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+#upload-image-modal {
+  z-index: 30;
+}
+
+#add-document-modal {
+  z-index: 30;
+}
+
+#upload-image-modal.open {
+  display: flex;
+}
+
+#upload-image-modal .modal-content {
+  width: 90vw;
+  max-width: 500px;
+  height: auto;
+  text-align: center;
+}
+
+#add-document-modal.open {
+  display: flex;
+}
+
+#add-document-modal .modal-content {
+  width: 90vw;
+  max-width: 500px;
+  height: auto;
+  text-align: center;
+}
+
+#upload-image-modal h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+#upload-image-modal .field {
+  text-align: left;
+}
+
+#add-document-modal h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+#add-document-modal .field {
+  text-align: left;
+  margin-bottom: 15px;
+}
+
+#add-document-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+#upload-image-modal p {
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+#upload-image-close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.parent,
+#spouses .spouse {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 5px;
+}
+.parent button,
+#spouses .spouse button {
+  padding: 5px;
+}
+.no-edit .parent button,
+.no-edit #spouses .spouse button {
+  display: none;
+}
+.parent-fullname,
+.spouse-fullname {
+  flex-grow: 1;
+  margin: 10px 0;
+}
+
+@media screen and (max-height: 600px) {
+  #details-modal .modal-content {
+    overflow: scroll;
+  }
+  #details-modal-scrolable {
+    overflow-y: visible;
+    overflow-x: visible;
+  }
+}

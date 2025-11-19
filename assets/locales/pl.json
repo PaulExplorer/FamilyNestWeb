@@ -1,0 +1,203 @@
+{
+  "TITLE": "FamilyNest - WEB",
+  "PERSON": {
+    "FIRSTNAME": "Imię",
+    "LASTNAME": "Nazwisko",
+    "NICKNAME": "Pseudonim",
+    "FULLNAME": "Pełne Imię",
+    "LIFESPAN": "Długość życia",
+    "SEX": {
+      "SEX": "Płeć",
+      "MALE": "Mężczyzna",
+      "FEMALE": "Kobieta",
+      "UNKNOWN": "Nieznana",
+      "OTHER": "Inna"
+    },
+    "NOTES": "Notatki",
+    "COUNTRY": "Kraj",
+    "JOBS": "Zawód(y)",
+    "SOURCES": "Źródła",
+    "ADDSOURCES": "Dodaj źródło",
+    "DOCUMENTS": "Dokumenty",
+    "ADDDOCUMENT": "Dodaj dokument",
+    "RELATIONSHIP": {
+      "SPOUSE": "Małżonek/Małżonka",
+      "FATHER": "Ojciec",
+      "MOTHER": "Matka",
+      "SON": "Syn",
+      "DAUGHTER": "Córka",
+      "PARENTS": "Rodzice",
+      "SPOUSES": "Małżonkowie",
+      "CHANGE_PARENT": "Zmień rodzica",
+      "NOTHING": "Brak",
+      "REVOKE_SPOUSE": "Cofnij małżeństwo"
+    },
+    "EVENT": {
+      "EVENT": "Wydarzenie",
+      "ADDEVENT": "Dodaj wydarzenie",
+      "BIRTH": "Narodziny",
+      "DEATH": "Śmierć",
+      "MARRIAGE": "Małżeństwo",
+      "DIVORCE": "Rozwód",
+      "FUNERAL": "Pogrzeb",
+      "BAPTISM": "Chrzest",
+      "CIVIL_BAPTISM": "Chrzest Cywilny",
+      "COMMUNION": "Komunia",
+      "CONFIRMATION": "Bierzmowanie",
+      "ADOPTION": "Adopcja",
+      "JOB": "Zawód",
+      "EDUCATION": "Edukacja",
+      "GRADUATION": "Ukończenie",
+      "RESIDENCE": "Miejsce zamieszkania",
+      "RETIREMENT": "Emerytura",
+      "CENSUS": "Spis Ludności",
+      "NATURALIZATION": "Naturalizacja",
+      "PACS": "PACS (Związek partnerski)",
+      "WILL": "Testament",
+      "BURIAL": "Pochówek",
+      "SEPARATION": "Separacja",
+      "MILITARY_SERVICE": "Służba Wojskowa",
+      "DECORATION": "Odznaczenie",
+      "EMIGRATION": "Emigracja",
+      "IMMIGRATION": "Imigracja",
+      "RELATIONSHIP": "Relacja",
+      "OTHER": "Inne"
+    }
+  },
+  "FORM": {
+    "SAVE": "Zapisz",
+    "CANCEL": "Anuluj",
+    "OK": "OK",
+    "RESET": "Wyczyść",
+    "ADD": "Dodaj",
+    "DELETE": "Usuń",
+    "APPLY": "Zastosuj",
+    "CHANGE": "Zmień",
+    "NO_RESULT_FOUND": "Nie znaleziono wyników.",
+    "SETTINGS_MODAL": {
+      "SETTINGS": "Ustawienia",
+      "NODES_DISPLAY": "Wyświetlanie Węzłów",
+      "WIDTH": "Szerokość",
+      "HEIGHT": "Wysokość",
+      "HORIZONTAL_DISTANCE": "Odległość Pozioma",
+      "VERTICAL_DISTANCE": "Odległość Pionowa",
+      "COLOR": {
+        "COLOR": "Kolory",
+        "BACKGROUND": "Tło",
+        "FEMALE": "Kobieta",
+        "MALE": "Mężczyzna",
+        "NEUTRAL": "Neutralny",
+        "LINES": "Linie",
+        "LINES_FILL": "Wypełnienie Linii",
+        "TEXT": "Tekst"
+      },
+      "LANGUAGE": "Język"
+    },
+    "LINK_MODAL": {
+      "LINKEXISTING": "Połącz istniejącą osobę"
+    },
+    "DELETE_MODAL": {
+      "DELETE_PERSON": "Usuń osobę",
+      "CONFIRM_DELETE": "Czy na pewno chcesz usunąć {fullname}?",
+      "CANT_DELETE": "Nie możesz usunąć {fullname}, ponieważ ta osoba jest nadal połączona z innymi członkami rodziny (rodzicami, małżonkami lub dziećmi)."
+    },
+    "IMAGE_MODAL": {
+      "CHANGE_IMAGE": "Zmień zdjęcie",
+      "IMAGE_URL": "Adres URL zdjęcia",
+      "OR": "lub",
+      "UPLOAD_FILE": "Prześlij plik"
+    },
+    "DOCUMENT_MODAL": {
+      "ADD_DOCUMENT": "Dodaj dokument",
+      "NAME": "Nazwa dokumentu",
+      "URL": "Adres URL dokumentu"
+    },
+    "MAP": {
+      "EVENT_MAP": "Mapa Wydarzeń"
+    },
+    "ALL_PERSONS_MODAL": {
+      "TITLE": "Tabela Osób"
+    },
+    "STATS_MODAL": {
+      "TITLE": "Statystyki"
+    },
+    "ERROR_MODAL": {
+      "TITLE": "Błąd Synchronizacji",
+      "REFRESH": "Odśwież"
+    }
+  },
+  "PLACEHOLDER": {
+    "ADDNOTE": "Dodaj notatkę...",
+    "SEARCHPERSON": "Szukaj osoby...",
+    "PLACE": "Miejsce...",
+    "NOTE": "Notatka...",
+    "SOURCE": "Wprowadź źródło..."
+  },
+  "ALT": {
+    "CLOSE": "Zamknij",
+    "UPLOAD": "Prześlij",
+    "RESET": "Wyczyść",
+    "OPEN_IN_FULL": "Otwórz na pełnym ekranie",
+    "DELETE": "Usuń",
+    "ZOOM_IN": "Powiększ",
+    "ZOOM_OUT": "Pomniejsz",
+    "MAP": "Mapa",
+    "SETTINGS": "Ustawienia",
+    "PERSON_IMAGE": "Zdjęcie osoby",
+    "TABLE_PERSONS": "Tabela osób",
+    "STATS": "Statystyki"
+  },
+  "DATE": {
+    "DAY": "Dzień",
+    "MONTH": "Miesiąc",
+    "YEAR": "Rok",
+    "PRECISION": {
+      "EXACT": "Dokładnie",
+      "ABOUT": "Około",
+      "BEFORE": "Przed",
+      "AFTER": "Po"
+    },
+    "MONTHS": {
+      "JANUARY": "Styczeń",
+      "FEBRUARY": "Luty",
+      "MARCH": "Marzec",
+      "APRIL": "Kwiecień",
+      "MAY": "Maj",
+      "JUNE": "Czerwiec",
+      "JULY": "Lipiec",
+      "AUGUST": "Sierpień",
+      "SEPTEMBER": "Wrzesień",
+      "OCTOBER": "Październik",
+      "NOVEMBER": "Listopad",
+      "DECEMBER": "Grudzień"
+    }
+  },
+  "STATS": {
+    "TOTAL_PERSONS": "Łączna liczba osób",
+    "GENDER_DISTRIBUTION": "Rozkład płci",
+    "HAS_PHOTO": "Osoby ze zdjęciem",
+    "HAS_SOURCES": "Osoby ze źródłami",
+    "WITH_PHOTO": "Ze zdjęciem",
+    "WITHOUT_PHOTO": "Bez zdjęcia",
+    "WITH_SOURCES": "Ze źródłami",
+    "WITHOUT_SOURCES": "Bez źródeł",
+    "CHILD_PER_FAMILY": "Dzieci na rodzinę",
+    "CHILDREN": "{count} dziecko/dzieci",
+    "TOP_10_LASTNAME": "Top 10 Nazwisk",
+    "LASTNAMES": "Nazwiska",
+    "TOP_10_FIRSTNAME": "Top 10 Imion",
+    "FIRSTNAMES": "Imiona",
+    "EVENT_TYPES": "Typy Wydarzeń",
+    "EVENTS": "Wydarzenia",
+    "AGES_WHEN_DIED": "Wiek w chwili śmierci",
+    "ORIGIN_COUNTRY": "Kraj Pochodzenia",
+    "LIFE_EXPECTANCY_BY_CENTURY": "Oczekiwana Długość Życia na Wiek",
+    "CENTURY": "{century}. wiek",
+    "AGE": "Wiek",
+    "PERSONS_PER_GENERATION": "Osoby na pokolenie",
+    "BIRTH_MONTHS": "Miesiące Urodzenia"
+  },
+  "ARIA": {
+    "EVENT_CHOICE": "Wybór typu wydarzenia"
+  }
+}

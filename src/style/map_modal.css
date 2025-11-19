@@ -1,0 +1,19 @@
+#map-modal-overlay {
+  z-index: 1050;
+}
+
+#map-modal-overlay.visible {
+  visibility: visible;
+  opacity: 1;
+}
+
+#map-modal-overlay .modal-content {
+  height: 80vh;
+}
+
+#map-container {
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  background-color: #333;
+}

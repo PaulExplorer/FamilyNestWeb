@@ -1,0 +1,203 @@
+{
+  "TITLE": "FamilyNest - WEB",
+  "PERSON": {
+    "FIRSTNAME": "Prénom",
+    "LASTNAME": "Nom",
+    "NICKNAME": "Surnom",
+    "FULLNAME": "Nom complet",
+    "LIFESPAN": "Durée de vie",
+    "SEX": {
+      "SEX": "Sexe",
+      "MALE": "Homme",
+      "FEMALE": "Femme",
+      "UNKNOWN": "Inconnu",
+      "OTHER": "Autre"
+    },
+    "NOTES": "Notes",
+    "COUNTRY": "Pays",
+    "JOBS": "Métier(s)",
+    "SOURCES": "Sources",
+    "ADDSOURCES": "Ajouter une source",
+    "DOCUMENTS": "Documents",
+    "ADDDOCUMENT": "Ajouter un document",
+    "RELATIONSHIP": {
+      "SPOUSE": "Conjoint(e)",
+      "FATHER": "Père",
+      "MOTHER": "Mère",
+      "SON": "Fils",
+      "DAUGHTER": "Fille",
+      "PARENTS": "Parents",
+      "SPOUSES": "Conjoints",
+      "CHANGE_PARENT": "Changer un parent",
+      "NOTHING": "Aucun",
+      "REVOKE_SPOUSE": "Révoquer un conjoint"
+    },
+    "EVENT": {
+      "EVENT": "Événement",
+      "ADDEVENT": "Ajouter l'événement",
+      "BIRTH": "Naissance",
+      "DEATH": "Mort",
+      "MARRIAGE": "Mariage",
+      "DIVORCE": "Divorce",
+      "FUNERAL": "Funérailles",
+      "BAPTISM": "Baptême",
+      "CIVIL_BAPTISM": "Baptême civil",
+      "COMMUNION": "Communion",
+      "CONFIRMATION": "Confirmation",
+      "ADOPTION": "Adoption",
+      "JOB": "Profession",
+      "EDUCATION": "Éducation",
+      "GRADUATION": "Diplôme",
+      "RESIDENCE": "Résidence",
+      "RETIREMENT": "Retraite",
+      "CENSUS": "Recensement",
+      "NATURALIZATION": "Naturalisation",
+      "PACS": "PACS",
+      "WILL": "Testament",
+      "BURIAL": "Inhumation",
+      "SEPARATION": "Séparation",
+      "MILITARY_SERVICE": "Service militaire",
+      "DECORATION": "Décoration",
+      "EMIGRATION": "Émigration",
+      "IMMIGRATION": "Immigration",
+      "RELATIONSHIP": "Relation",
+      "OTHER": "Autre"
+    }
+  },
+  "FORM": {
+    "SAVE": "Sauvegarder",
+    "CANCEL": "Annuler",
+    "OK": "OK",
+    "RESET": "Réinitialiser",
+    "ADD": "Ajouter",
+    "DELETE": "Supprimer",
+    "APPLY": "Appliquer",
+    "CHANGE": "Changer",
+    "NO_RESULT_FOUND": "Aucun résultat trouvé.",
+    "SETTINGS_MODAL": {
+      "SETTINGS": "Paramètres",
+      "NODES_DISPLAY": "Affichage des Nœuds",
+      "WIDTH": "Largeur",
+      "HEIGHT": "Hauteur",
+      "HORIZONTAL_DISTANCE": "Distance horizontale",
+      "VERTICAL_DISTANCE": "Distance verticale",
+      "COLOR": {
+        "COLOR": "Couleurs",
+        "BACKGROUND": "Fond",
+        "FEMALE": "Femme",
+        "MALE": "Homme",
+        "NEUTRAL": "Neutre",
+        "LINES": "Lignes",
+        "LINES_FILL": "Remplissage des lignes",
+        "TEXT": "Texte"
+      },
+      "LANGUAGE": "Langue"
+    },
+    "LINK_MODAL": {
+      "LINKEXISTING": "Relier une personne existante"
+    },
+    "DELETE_MODAL": {
+      "DELETE_PERSON": "Supprimer la personne",
+      "CONFIRM_DELETE": "Êtes-vous sûr de vouloir supprimer {fullname} ?",
+      "CANT_DELETE": "Vous ne pouvez pas supprimer {fullname} car cette personne est encore connectée à d'autres membres de la famille (parents, conjoints ou enfants)."
+    },
+    "IMAGE_MODAL": {
+      "CHANGE_IMAGE": "Changer l'image",
+      "IMAGE_URL": "URL de l'image",
+      "OR": "ou",
+      "UPLOAD_FILE": "Téléverser un fichier"
+    },
+    "DOCUMENT_MODAL": {
+      "ADD_DOCUMENT": "Ajouter un document",
+      "NAME": "Nom du document",
+      "URL": "URL du document"
+    },
+    "MAP": {
+      "EVENT_MAP": "Carte des Événements"
+    },
+    "ALL_PERSONS_MODAL": {
+      "TITLE": "Tableau des personnes"
+    },
+    "STATS_MODAL": {
+      "TITLE": "Statistiques"
+    },
+    "ERROR_MODAL": {
+      "TITLE": "Erreur de Synchronisation",
+      "REFRESH": "Actualiser"
+    }
+  },
+  "PLACEHOLDER": {
+    "ADDNOTE": "Ajouter une note...",
+    "SEARCHPERSON": "Rechercher une personne...",
+    "PLACE": "Lieu...",
+    "NOTE": "Note...",
+    "SOURCE": "Entrez une source..."
+  },
+  "ALT": {
+    "CLOSE": "Fermer",
+    "UPLOAD": "Téléverser",
+    "RESET": "Réinitialiser",
+    "OPEN_IN_FULL": "Ouvrir en grand",
+    "DELETE": "Supprimer",
+    "ZOOM_IN": "Zoomer avant",
+    "ZOOM_OUT": "Zoomer arrière",
+    "MAP": "Carte",
+    "SETTINGS": "Paramètres",
+    "PERSON_IMAGE": "Image de la personne",
+    "TABLE_PERSONS": "Tableau personnes",
+    "STATS": "Statistiques"
+  },
+  "DATE": {
+    "DAY": "Jour",
+    "MONTH": "Mois",
+    "YEAR": "Année",
+    "PRECISION": {
+      "EXACT": "Exacte",
+      "ABOUT": "Environ",
+      "BEFORE": "Avant",
+      "AFTER": "Après"
+    },
+    "MONTHS": {
+      "JANUARY": "Janvier",
+      "FEBRUARY": "Février",
+      "MARCH": "Mars",
+      "APRIL": "Avril",
+      "MAY": "Mai",
+      "JUNE": "Juin",
+      "JULY": "Juillet",
+      "AUGUST": "Août",
+      "SEPTEMBER": "Septembre",
+      "OCTOBER": "Octobre",
+      "NOVEMBER": "Novembre",
+      "DECEMBER": "Décembre"
+    }
+  },
+  "STATS": {
+    "TOTAL_PERSONS": "Nombre de personnes",
+    "GENDER_DISTRIBUTION": "Répartition des genres",
+    "HAS_PHOTO": "Personnes avec photo",
+    "HAS_SOURCES": "Personnes avec sources",
+    "WITH_PHOTO": "Avec photo",
+    "WITHOUT_PHOTO": "Sans photo",
+    "WITH_SOURCES": "Avec sources",
+    "WITHOUT_SOURCES": "Sans sources",
+    "CHILD_PER_FAMILY": "Enfants par famille",
+    "CHILDREN": "{count} enfant(s)",
+    "TOP_10_LASTNAME": "Top 10 des noms de famille",
+    "LASTNAMES": "Noms de famille",
+    "TOP_10_FIRSTNAME": "Top 10 des prénoms",
+    "FIRSTNAMES": "Prénoms",
+    "EVENT_TYPES": "Types d'événements",
+    "EVENTS": "Événements",
+    "AGES_WHEN_DIED": "Âges au décès",
+    "ORIGIN_COUNTRY": "Pays d'origine",
+    "LIFE_EXPECTANCY_BY_CENTURY": "Espérance de vie par siècle",
+    "CENTURY": "{century}e si\u00e8cle",
+    "AGE": "Âge",
+    "PERSONS_PER_GENERATION": "Personnes par g\u00e9n\u00e9ration",
+    "BIRTH_MONTHS": "Mois de naissance"
+  },
+  "ARIA": {
+    "EVENT_CHOICE": "Choix du type d'événement"
+  }
+}
