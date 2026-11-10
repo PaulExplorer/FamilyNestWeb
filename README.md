@@ -88,6 +88,7 @@ Example servers are provided in **separate repositories** to demonstrate backend
 
 - **[Simple JSON Server](https://github.com/PaulExplorer/FamilyNestServerJSON)**: A basic server that uses a single JSON file for data storage. This is the easiest way to get started with development.
 - **[Supabase Server](https://github.com/PaulExplorer/FamilyNestServerSupabase)**: A more advanced server that uses [Supabase](https://supabase.io/) for multi-user management, authentication, and collaboration.
+- **[FamilyNestForDocker](https://github.com/PaulExplorer/FamilyNestForDocker)**: A self-hosted, Docker-ready server (SQLite by default, PostgreSQL optional) that ships a prebuilt frontend — the easiest way to run FamilyNest on your own machine.
 
 ### Creating Your Own Server
 
